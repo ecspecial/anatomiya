@@ -1,0 +1,10 @@
+{
+  "name": "anatomiya-backend",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Сервер ещё не выбран. Папки и список запросов готовы под Node.",
+  "type": "module",
+  "scripts": {
+    "start": "node -e \"console.log('backend is not implemented yet')\""
+  }
+}

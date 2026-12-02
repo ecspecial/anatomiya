@@ -1,0 +1,18 @@
+# Локальная база. API сюда добавится, когда будет выбран сервер Node.
+# Пароли ниже только для разработки на своём компьютере.
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: anatomiya
+      POSTGRES_USER: anatomiya
+      POSTGRES_PASSWORD: anatomiya_local
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+volumes:
+  pgdata:
