@@ -14,8 +14,13 @@ const links = [
 
 export function PortalLayout() {
   const { user, logout } = useAuth()
+  const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
+  function leave() {
+    logout()
+    navigate('/')
+  }
   return (
     <div className="app">
       <div className="topbar">
@@ -36,7 +41,7 @@ export function PortalLayout() {
             {user ? (
               <>
                 <span className="who">{user.company}</span>
-                <button className="btn ghost" onClick={logout}>Выйти</button>
+                <button className="btn ghost" onClick={leave}>Выйти</button>
               </>
             ) : (
               <>
@@ -101,7 +106,7 @@ export function AdminLayout() {
           </nav>
           <div className="header-actions">
             <button className="btn ghost" onClick={() => navigate('/')}>На сайт</button>
-            <button className="btn ghost" onClick={logout}>Выйти</button>
+            <button className="btn ghost" onClick={() => { logout(); navigate('/') }}>Выйти</button>
           </div>
         </div>
       </header>
